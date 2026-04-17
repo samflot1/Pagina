@@ -1,0 +1,1505 @@
+{
+  "catalog": [
+    {
+      "id": 1,
+      "nombre": "Resident Evil 4 Remake",
+      "precio": 59.99,
+      "categoria": "terror",
+      "desarrollador": "Capcom",
+      "año": 2023,
+      "rating": 9.3,
+      "descripcion": "El agente Leon S. Kennedy es enviado a rescatar a la hija del presidente en un pueblo europeo plagado de una secta religiosa y criaturas mutadas. Un remake perfecto que redefine el survival horror moderno.",
+      "tags": [
+        "Survival",
+        "Horror",
+        "Acción"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8b0000"
+    },
+    {
+      "id": 2,
+      "nombre": "Silent Hill 2 Remake",
+      "precio": 69.99,
+      "categoria": "terror",
+      "desarrollador": "Bloober Team",
+      "año": 2024,
+      "rating": 9.1,
+      "descripcion": "James Sunderland viaja a Silent Hill tras recibir una carta de su esposa muerta. Una pesadilla psicológica envuelta en niebla donde los monstruos reflejan las culpas internas del protagonista.",
+      "tags": [
+        "Psicológico",
+        "Horror",
+        "Atmosférico"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5"
+      ],
+      "imagen_color": "#4a0a6b"
+    },
+    {
+      "id": 3,
+      "nombre": "Amnesia: The Bunker",
+      "precio": 29.99,
+      "categoria": "terror",
+      "desarrollador": "Frictional Games",
+      "año": 2023,
+      "rating": 8.2,
+      "descripcion": "Atrapado en un búnker de la Primera Guerra Mundial con un monstruo que acecha en la oscuridad. Sobrevive con recursos limitados, ingenio y el sonido de tus propios latidos.",
+      "tags": [
+        "Survival",
+        "Horror",
+        "Sigilo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#1a1a0a"
+    },
+    {
+      "id": 4,
+      "nombre": "Alan Wake 2",
+      "precio": 59.99,
+      "categoria": "terror",
+      "desarrollador": "Remedy Entertainment",
+      "año": 2023,
+      "rating": 9.4,
+      "descripcion": "El escritor Alan Wake lleva 13 años atrapado en el Lugar Oscuro. Una odisea de terror narrativo donde realidad y ficción se fusionan en una experiencia única y aterradora.",
+      "tags": [
+        "Horror",
+        "Narrativo",
+        "Thriller"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#0a1a2a"
+    },
+    {
+      "id": 5,
+      "nombre": "Outlast Trials",
+      "precio": 39.99,
+      "categoria": "terror",
+      "desarrollador": "Red Barrels",
+      "año": 2024,
+      "rating": 8.0,
+      "descripcion": "En plena Guerra Fría, prisioneros son sometidos a experimentos de lavado de cerebro. Sobrevive solo o con amigos en una pesadilla de terror cooperativo absolutamente despiadado.",
+      "tags": [
+        "Horror",
+        "Cooperativo",
+        "Sigilo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#2a0a0a"
+    },
+    {
+      "id": 6,
+      "nombre": "Dead Space Remake",
+      "precio": 59.99,
+      "categoria": "terror",
+      "desarrollador": "EA Motive",
+      "año": 2023,
+      "rating": 9.0,
+      "descripcion": "Isaac Clarke desembarca en la USG Ishimura para descubrir una masacre perpetrada por los Necromorphs. El espacio nunca fue tan aterrador. Desmémbralos o muere.",
+      "tags": [
+        "Sci-Fi Horror",
+        "Acción",
+        "Survival"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#0a2a1a"
+    },
+    {
+      "id": 7,
+      "nombre": "The Callisto Protocol",
+      "precio": 34.99,
+      "categoria": "terror",
+      "desarrollador": "Striking Distance",
+      "año": 2022,
+      "rating": 7.5,
+      "descripcion": "Jacob Lee despierta en la prisión de máxima seguridad de Callisto, la luna de Júpiter. Una pesadilla sci-fi visceral y brutal con un sistema de combate cuerpo a cuerpo devastador.",
+      "tags": [
+        "Sci-Fi Horror",
+        "Acción",
+        "Aventura"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#1a0a3a"
+    },
+    {
+      "id": 8,
+      "nombre": "Layers of Fear",
+      "precio": 24.99,
+      "categoria": "terror",
+      "desarrollador": "Bloober Team",
+      "año": 2023,
+      "rating": 7.8,
+      "descripcion": "Un pintor enloquecido obsesionado con su obra maestra. Una actriz que no puede escapar de su pasado. Dos historias entrelazadas en una mansión que vive y respira miedo.",
+      "tags": [
+        "Psicológico",
+        "Horror",
+        "Artístico"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#3a1a0a"
+    },
+    {
+      "id": 9,
+      "nombre": "Signalis",
+      "precio": 19.99,
+      "categoria": "terror",
+      "desarrollador": "rose-engine",
+      "año": 2022,
+      "rating": 9.0,
+      "descripcion": "LSTR-512 busca a su compañera perdida en una colonia minera olvidada. Un survival horror retro con una narrativa poética y perturbadora sobre el amor, la memoria y el ciclo eterno.",
+      "tags": [
+        "Retro",
+        "Horror",
+        "Narrativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#0a1a3a"
+    },
+    {
+      "id": 10,
+      "nombre": "Dread Templar",
+      "precio": 14.99,
+      "categoria": "terror",
+      "desarrollador": "T19 Games",
+      "año": 2022,
+      "rating": 8.1,
+      "descripcion": "Un cazador de demonios descarga su venganza a ritmo de metal. FPS retro inspirado en los clásicos de los 90, con oleadas de monstruos, secretos ocultos y una banda sonora que destroza.",
+      "tags": [
+        "FPS",
+        "Retro",
+        "Horror"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#2a0a1a"
+    },
+    {
+      "id": 11,
+      "nombre": "God of War Ragnarök",
+      "precio": 69.99,
+      "categoria": "accion",
+      "desarrollador": "Santa Monica Studio",
+      "año": 2022,
+      "rating": 9.5,
+      "descripcion": "Kratos y Atreus se enfrentan al apocalipsis nórdico. Un viaje épico por los nueve reinos donde padre e hijo deben confrontar sus destinos y la cólera de los dioses.",
+      "tags": [
+        "Acción",
+        "Aventura",
+        "Mitología"
+      ],
+      "plataformas": [
+        "PS5",
+        "PC"
+      ],
+      "imagen_color": "#c0722a"
+    },
+    {
+      "id": 12,
+      "nombre": "Devil May Cry 5",
+      "precio": 29.99,
+      "categoria": "accion",
+      "desarrollador": "Capcom",
+      "año": 2019,
+      "rating": 9.4,
+      "descripcion": "Nero, Dante y V se unen para derrotar a Urizen, el Rey Demonio. El hack and slash más estilizado de la historia. Stylish!",
+      "tags": [
+        "Hack & Slash",
+        "Estilo",
+        "Rock"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c00000"
+    },
+    {
+      "id": 13,
+      "nombre": "Sekiro: Shadows Die Twice",
+      "precio": 59.99,
+      "categoria": "accion",
+      "desarrollador": "FromSoftware",
+      "año": 2019,
+      "rating": 9.4,
+      "descripcion": "Shinobi de un solo brazo busca vengar a su señor en el Japón feudal. Domina el arte del deflect o sufre la muerte repetida. La maestría tiene su recompensa.",
+      "tags": [
+        "Samurai",
+        "Difícil",
+        "Acción"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8a6a20"
+    },
+    {
+      "id": 14,
+      "nombre": "Doom Eternal",
+      "precio": 39.99,
+      "categoria": "accion",
+      "desarrollador": "id Software",
+      "año": 2020,
+      "rating": 9.1,
+      "descripcion": "El Doom Slayer regresa para destruir el ejército del infierno. El FPS más frenético y visceral que existe. Mata, saquea, no te detengas. La velocidad es supervivencia.",
+      "tags": [
+        "FPS",
+        "Metal",
+        "Brutal"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#b02000"
+    },
+    {
+      "id": 15,
+      "nombre": "Cyberpunk 2077: Phantom Liberty",
+      "precio": 49.99,
+      "categoria": "accion",
+      "desarrollador": "CD Projekt Red",
+      "año": 2023,
+      "rating": 9.2,
+      "descripcion": "V se convierte en agente encubierto en Dogtown para rescatar a la presidenta de la NUSA. La expansión que redimió a Cyberpunk con una historia de espionaje deslumbrante.",
+      "tags": [
+        "Cyberpunk",
+        "RPG",
+        "Mundo Abierto"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#f7e305"
+    },
+    {
+      "id": 16,
+      "nombre": "Batman: Arkham Knight",
+      "precio": 19.99,
+      "categoria": "accion",
+      "desarrollador": "Rocksteady Studios",
+      "año": 2015,
+      "rating": 9.0,
+      "descripcion": "Batman enfrenta su mayor amenaza: el Caballero de Arkham y un Gotham tomada por los supervillanos. El finale épico de la trilogía incluye el Batimóvil en su máximo esplendor.",
+      "tags": [
+        "Superhéroe",
+        "Mundo Abierto",
+        "Sigilo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#1a1a2a"
+    },
+    {
+      "id": 17,
+      "nombre": "Ghostrunner 2",
+      "precio": 34.99,
+      "categoria": "accion",
+      "desarrollador": "One More Level",
+      "año": 2023,
+      "rating": 8.7,
+      "descripcion": "Jack regresa como Ghostrunner con nuevas habilidades en un mundo cyberpunk post-apocalíptico. Mata en un golpe, muere en uno. La velocidad y la precisión son tu única religión.",
+      "tags": [
+        "Cyberpunk",
+        "Plataformas",
+        "Hardcore"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#00e5ff"
+    },
+    {
+      "id": 18,
+      "nombre": "Metal Gear Solid V",
+      "precio": 29.99,
+      "categoria": "accion",
+      "desarrollador": "Konami",
+      "año": 2015,
+      "rating": 9.1,
+      "descripcion": "Big Boss construye una nación de soldados sin patria mientras busca venganza. El pináculo del sigilo y la libertad táctica. Cada misión tiene mil soluciones posibles.",
+      "tags": [
+        "Sigilo",
+        "Mundo Abierto",
+        "Táctica"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#4a6a20"
+    },
+    {
+      "id": 19,
+      "nombre": "Bayonetta 3",
+      "precio": 59.99,
+      "categoria": "accion",
+      "desarrollador": "PlatinumGames",
+      "año": 2022,
+      "rating": 8.5,
+      "descripcion": "La bruja más poderosa del universo se enfrenta a criaturas de dimensiones alternativas. Combate salvaje, fanservice descarado y una narrativa multiversal completamente delirante.",
+      "tags": [
+        "Hack & Slash",
+        "Estilo",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "Switch"
+      ],
+      "imagen_color": "#9a0a9a"
+    },
+    {
+      "id": 20,
+      "nombre": "Returnal",
+      "precio": 59.99,
+      "categoria": "accion",
+      "desarrollador": "Housemarque",
+      "año": 2021,
+      "rating": 8.8,
+      "descripcion": "Selene aterrizó en Átropos y no puede escapar del ciclo de muerte y resurrección. Un roguelite de ciencia ficción con combates febriles y una narrativa kafkiana absorbente.",
+      "tags": [
+        "Roguelite",
+        "Sci-Fi",
+        "Difícil"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5"
+      ],
+      "imagen_color": "#00c5b5"
+    },
+    {
+      "id": 21,
+      "nombre": "The Legend of Zelda: TotK",
+      "precio": 69.99,
+      "categoria": "aventura",
+      "desarrollador": "Nintendo",
+      "año": 2023,
+      "rating": 9.5,
+      "descripcion": "Link explora los cielos, la superficie y las profundidades de Hyrule. La creatividad del juego es virtualmente ilimitada: construye máquinas, fusiona objetos, derrota a Ganon.",
+      "tags": [
+        "Mundo Abierto",
+        "Sandbox",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "Switch"
+      ],
+      "imagen_color": "#3a7a2a"
+    },
+    {
+      "id": 22,
+      "nombre": "Red Dead Redemption 2",
+      "precio": 39.99,
+      "categoria": "aventura",
+      "desarrollador": "Rockstar Games",
+      "año": 2018,
+      "rating": 9.7,
+      "descripcion": "Arthur Morgan y la banda Van der Linde huyen de una América que los condena. La obra maestra del mundo abierto. Una elegía al salvaje oeste con una narrativa desgarradora.",
+      "tags": [
+        "Mundo Abierto",
+        "Western",
+        "Drama"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8a4a10"
+    },
+    {
+      "id": 23,
+      "nombre": "Elden Ring",
+      "precio": 59.99,
+      "categoria": "aventura",
+      "desarrollador": "FromSoftware",
+      "año": 2022,
+      "rating": 9.5,
+      "descripcion": "El Empyrean sin Gracia deambula por las Tierras Intermedias buscando los fragmentos del Anillo Áureo. El RPG de acción definitivo: enorme, brutal y repleto de secretos.",
+      "tags": [
+        "RPG",
+        "Mundo Abierto",
+        "Soulslike"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c0a030"
+    },
+    {
+      "id": 24,
+      "nombre": "Horizon Forbidden West",
+      "precio": 59.99,
+      "categoria": "aventura",
+      "desarrollador": "Guerrilla Games",
+      "año": 2022,
+      "rating": 9.0,
+      "descripcion": "Aloy viaja al oeste para detener una plaga que amenaza con exterminar toda vida. Un mundo postapocalíptico habitado por máquinas que es una maravilla visual y narrativa.",
+      "tags": [
+        "Mundo Abierto",
+        "Sci-Fi",
+        "Acción"
+      ],
+      "plataformas": [
+        "PS5",
+        "PC"
+      ],
+      "imagen_color": "#c07a00"
+    },
+    {
+      "id": 25,
+      "nombre": "Ghost of Tsushima",
+      "precio": 49.99,
+      "categoria": "aventura",
+      "desarrollador": "Sucker Punch",
+      "año": 2020,
+      "rating": 9.3,
+      "descripcion": "Jin Sakai lucha por liberarse de sus principios de samurai para salvar su isla. Un poema visual ambientado en el Japón feudal con duelos épicos y naturaleza sublime.",
+      "tags": [
+        "Samurai",
+        "Mundo Abierto",
+        "Acción"
+      ],
+      "plataformas": [
+        "PS5",
+        "PC"
+      ],
+      "imagen_color": "#c05020"
+    },
+    {
+      "id": 26,
+      "nombre": "Death Stranding 2",
+      "precio": 69.99,
+      "categoria": "aventura",
+      "desarrollador": "Kojima Productions",
+      "año": 2025,
+      "rating": 9.2,
+      "descripcion": "Sam regresa para conectar a una humanidad fragmentada a través de un mundo inhóspito. El segundo acto de la odisea de Hideo Kojima es aún más ambicioso y perturbador.",
+      "tags": [
+        "Indie",
+        "Narrativo",
+        "Experimental"
+      ],
+      "plataformas": [
+        "PS5"
+      ],
+      "imagen_color": "#2a5a7a"
+    },
+    {
+      "id": 27,
+      "nombre": "The Witcher 3: Wild Hunt",
+      "precio": 39.99,
+      "categoria": "aventura",
+      "desarrollador": "CD Projekt Red",
+      "año": 2015,
+      "rating": 9.8,
+      "descripcion": "Geralt de Rivia busca a su hija adoptiva Ciri a través de un mundo en guerra. La mejor narrativa secundaria de los videojuegos. Cada decisión tiene consecuencias reales.",
+      "tags": [
+        "RPG",
+        "Mundo Abierto",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#5a4a10"
+    },
+    {
+      "id": 28,
+      "nombre": "Hogwarts Legacy",
+      "precio": 59.99,
+      "categoria": "aventura",
+      "desarrollador": "Avalanche Software",
+      "año": 2023,
+      "rating": 8.5,
+      "descripcion": "Explora Hogwarts en el siglo XIX con un mago capaz de dominar magia antigua y prohibida. El simulador de ser un estudiante de mago que todos soñábamos desde niños.",
+      "tags": [
+        "Magia",
+        "Mundo Abierto",
+        "Harry Potter"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#3a0a7a"
+    },
+    {
+      "id": 29,
+      "nombre": "Star Wars Jedi: Survivor",
+      "precio": 49.99,
+      "categoria": "aventura",
+      "desarrollador": "Respawn Entertainment",
+      "año": 2023,
+      "rating": 8.9,
+      "descripcion": "Cal Kestis continúa su huida del Imperio mientras descubre las ruinas de una civilización perdida. Combate de sable preciso, mundos hermosos y una historia emocionante.",
+      "tags": [
+        "Soulslike",
+        "Sci-Fi",
+        "Star Wars"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#1a4a6a"
+    },
+    {
+      "id": 30,
+      "nombre": "Immortals Fenyx Rising",
+      "precio": 29.99,
+      "categoria": "aventura",
+      "desarrollador": "Ubisoft",
+      "año": 2020,
+      "rating": 8.0,
+      "descripcion": "Fenyx, un humano con poderes divinos, debe salvar a los dioses griegos de la maldición de Tifón. Una aventura mitológica colorida con humor irreverente y puzzles ingeniosos.",
+      "tags": [
+        "Mitología",
+        "Mundo Abierto",
+        "Humor"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#d4a000"
+    },
+    {
+      "id": 31,
+      "nombre": "Microsoft Flight Simulator 2024",
+      "precio": 69.99,
+      "categoria": "simulador",
+      "desarrollador": "Asobo Studio",
+      "año": 2024,
+      "rating": 9.2,
+      "descripcion": "Vuela cualquier aeronave sobre una recreación fotorrealista de la Tierra entera. Desde ultraligeros hasta Airbus A380, con meteorología en tiempo real y aeropuertos de todo el mundo.",
+      "tags": [
+        "Piloto",
+        "Realista",
+        "Sandbox"
+      ],
+      "plataformas": [
+        "PC",
+        "Xbox"
+      ],
+      "imagen_color": "#1a4a8a"
+    },
+    {
+      "id": 32,
+      "nombre": "Cities: Skylines 2",
+      "precio": 49.99,
+      "categoria": "simulador",
+      "desarrollador": "Colossal Order",
+      "año": 2023,
+      "rating": 7.5,
+      "descripcion": "Diseña, construye y gestiona la ciudad de tus sueños. Gestiona transporte, economía, zonas y el bienestar de tus ciudadanos en el simulador urbano más complejo jamás creado.",
+      "tags": [
+        "Ciudad",
+        "Gestión",
+        "Sandbox"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#2a7a3a"
+    },
+    {
+      "id": 33,
+      "nombre": "Stardew Valley",
+      "precio": 14.99,
+      "categoria": "simulador",
+      "desarrollador": "ConcernedApe",
+      "año": 2016,
+      "rating": 9.5,
+      "descripcion": "Abandona tu vida en la corporación y hereda la granja de tu abuelo. Cultiva, cría animales, explora minas, enamórate y construye la vida simple que siempre quisiste.",
+      "tags": [
+        "Granja",
+        "Relajante",
+        "Indie"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#4a8a20"
+    },
+    {
+      "id": 34,
+      "nombre": "Planet Zoo",
+      "precio": 34.99,
+      "categoria": "simulador",
+      "desarrollador": "Frontier Developments",
+      "año": 2019,
+      "rating": 9.1,
+      "descripcion": "Diseña el zoológico perfecto donde cada animal tiene necesidades físicas y psicológicas reales. La gestión de hábitats, empleados y visitantes nunca fue tan profunda.",
+      "tags": [
+        "Zoológico",
+        "Gestión",
+        "Animales"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#3a7a4a"
+    },
+    {
+      "id": 35,
+      "nombre": "Euro Truck Simulator 2",
+      "precio": 19.99,
+      "categoria": "simulador",
+      "desarrollador": "SCS Software",
+      "año": 2012,
+      "rating": 9.0,
+      "descripcion": "Conduce por las autopistas de Europa entregando carga de ciudad en ciudad. El simulador de camiones más meditativo y relajante que existe. La soledad de la carretera tiene su encanto.",
+      "tags": [
+        "Camiones",
+        "Europa",
+        "Relajante"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#c07a30"
+    },
+    {
+      "id": 36,
+      "nombre": "Farming Simulator 25",
+      "precio": 34.99,
+      "categoria": "simulador",
+      "desarrollador": "Giants Software",
+      "año": 2024,
+      "rating": 7.8,
+      "descripcion": "Gestiona una granja moderna con más de 400 máquinas agrícolas reales. Cultiva, cosecha, cría ganado y expande tu empresa agrícola en tres entornos completamente diferentes.",
+      "tags": [
+        "Granja",
+        "Maquinaria",
+        "Cooperativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8a7a20"
+    },
+    {
+      "id": 37,
+      "nombre": "Two Point Campus",
+      "precio": 24.99,
+      "categoria": "simulador",
+      "desarrollador": "Two Point Studios",
+      "año": 2022,
+      "rating": 8.5,
+      "descripcion": "Construye y gestiona una universidad desde cero con cursos como la alquimia, la caballería y la gastronomía espacial. Humor británico y profundidad estratégica en partes iguales.",
+      "tags": [
+        "Universidad",
+        "Gestión",
+        "Humor"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#4a8a7a"
+    },
+    {
+      "id": 38,
+      "nombre": "Kerbal Space Program 2",
+      "precio": 49.99,
+      "categoria": "simulador",
+      "desarrollador": "Intercept Games",
+      "año": 2023,
+      "rating": 7.9,
+      "descripcion": "Diseña cohetes, satélites y estaciones espaciales para llevar a los Kerbals al cosmos. La física es real, los fracasos son épicos y el conocimiento que adquieres es genuino.",
+      "tags": [
+        "Espacio",
+        "Física",
+        "Sandbox"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#1a2a5a"
+    },
+    {
+      "id": 39,
+      "nombre": "House Flipper 2",
+      "precio": 24.99,
+      "categoria": "simulador",
+      "desarrollador": "Empyrean",
+      "año": 2023,
+      "rating": 8.0,
+      "descripcion": "Compra casas destrozadas, complétalas y véndelas con beneficio. El ASMR de arreglar, pintar, limpiar y decorar viviendas es sorprendentemente adictivo y satisfactorio.",
+      "tags": [
+        "Casa",
+        "Decoración",
+        "Relajante"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c0a080"
+    },
+    {
+      "id": 40,
+      "nombre": "Surgeon Simulator 2",
+      "precio": 19.99,
+      "categoria": "simulador",
+      "desarrollador": "Bossa Studios",
+      "año": 2020,
+      "rating": 7.5,
+      "descripcion": "Opera a pacientes con controles intencionalmente torpes en escenarios completamente absurdos. Un sandbox cooperativo de cirugía caótica que roza el surrealismo más puro.",
+      "tags": [
+        "Médico",
+        "Humor",
+        "Cooperativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c00a0a"
+    },
+    {
+      "id": 41,
+      "nombre": "Forza Horizon 5",
+      "precio": 59.99,
+      "categoria": "carreras",
+      "desarrollador": "Playground Games",
+      "año": 2021,
+      "rating": 9.5,
+      "descripcion": "Explora el México más espectacular al volante de más de 500 coches con licencia. La experiencia de mundo abierto para fans de los coches más completa y bella jamás creada.",
+      "tags": [
+        "Mundo Abierto",
+        "México",
+        "Arcade"
+      ],
+      "plataformas": [
+        "PC",
+        "Xbox"
+      ],
+      "imagen_color": "#e07000"
+    },
+    {
+      "id": 42,
+      "nombre": "Gran Turismo 7",
+      "precio": 69.99,
+      "categoria": "carreras",
+      "desarrollador": "Polyphony Digital",
+      "año": 2022,
+      "rating": 8.8,
+      "descripcion": "La biblia del automovilismo virtual. Más de 400 coches meticulosamente modelados, física de simulación y el Café GT como homenaje a la historia del automóvil.",
+      "tags": [
+        "Simulación",
+        "Realismo",
+        "Coches"
+      ],
+      "plataformas": [
+        "PS5"
+      ],
+      "imagen_color": "#c0c0c0"
+    },
+    {
+      "id": 43,
+      "nombre": "F1 24",
+      "precio": 59.99,
+      "categoria": "carreras",
+      "desarrollador": "EA Sports",
+      "año": 2024,
+      "rating": 7.9,
+      "descripcion": "Sé el piloto de Fórmula 1 que siempre quisiste ser. Temporada completa, modo carrera mejorado y la simulación más fiel del Gran Circo con todos los circuitos y equipos oficiales.",
+      "tags": [
+        "Fórmula 1",
+        "Simulación",
+        "Deportes"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#e00000"
+    },
+    {
+      "id": 44,
+      "nombre": "Need for Speed Unbound",
+      "precio": 49.99,
+      "categoria": "carreras",
+      "desarrollador": "Criterion Games",
+      "año": 2022,
+      "rating": 8.2,
+      "descripcion": "Corre ilegalmente por las calles de Lakeshore con un estilo urbano único mezcla de realismo y arte callejero. Las apuestas son altas y la policía no tiene piedad.",
+      "tags": [
+        "Calle",
+        "Ilegal",
+        "Estilo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#f0e000"
+    },
+    {
+      "id": 45,
+      "nombre": "Dirt Rally 2.0",
+      "precio": 34.99,
+      "categoria": "carreras",
+      "desarrollador": "Codemasters",
+      "año": 2019,
+      "rating": 9.1,
+      "descripcion": "El simulador de rally más exigente y recompensante que existe. Cada curva de tierra, nieve o grava es un duelo contra el cronómetro y contra tus propios límites.",
+      "tags": [
+        "Rally",
+        "Simulación",
+        "Off-road"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8a5a00"
+    },
+    {
+      "id": 46,
+      "nombre": "Wreckfest",
+      "precio": 19.99,
+      "categoria": "carreras",
+      "desarrollador": "Bugbear Entertainment",
+      "año": 2018,
+      "rating": 8.9,
+      "descripcion": "Carreras de demolición con la física de choque más satisfactoria jamás programada. Destroza, aplasta y sobrevive en pistas de barro mientras tu coche se deshace en mil pedazos.",
+      "tags": [
+        "Destrucción",
+        "Físicas",
+        "Arcade"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c04000"
+    },
+    {
+      "id": 47,
+      "nombre": "The Crew Motorfest",
+      "precio": 49.99,
+      "categoria": "carreras",
+      "desarrollador": "Ubisoft Ivory Tower",
+      "año": 2023,
+      "rating": 8.0,
+      "descripcion": "Explora Hawái en coche, moto, barco y avión con eventos temáticos inspirados en la cultura del motor. Un festival permanente de velocidad con centenares de actividades.",
+      "tags": [
+        "Mundo Abierto",
+        "Hawaii",
+        "Festival"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#0a8ac0"
+    },
+    {
+      "id": 48,
+      "nombre": "Assetto Corsa Competizione",
+      "precio": 29.99,
+      "categoria": "carreras",
+      "desarrollador": "Kunos Simulazioni",
+      "año": 2019,
+      "rating": 9.0,
+      "descripcion": "El simulador oficial del GT World Challenge. Coches GT3 y GT4 con física de nivel profesional. Los pilotos reales de GT3 lo usan para entrenar. La diferencia se siente.",
+      "tags": [
+        "GT3",
+        "Simulación Pro",
+        "Circuitos"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#1a3a6a"
+    },
+    {
+      "id": 49,
+      "nombre": "Riders Republic",
+      "precio": 39.99,
+      "categoria": "carreras",
+      "desarrollador": "Ubisoft Annecy",
+      "año": 2021,
+      "rating": 8.1,
+      "descripcion": "Compite en bici, esquís, ala delta y traje de vuelo en un parque natural masivo con multijugador de hasta 64 jugadores simultáneos. El festival de deportes extremos definitivo.",
+      "tags": [
+        "Deportes Extremos",
+        "Multijugador",
+        "Naturaleza"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#2a9a3a"
+    },
+    {
+      "id": 50,
+      "nombre": "MotoGP 24",
+      "precio": 49.99,
+      "categoria": "carreras",
+      "desarrollador": "Milestone",
+      "año": 2024,
+      "rating": 8.0,
+      "descripcion": "La temporada completa de MotoGP con todos los pilotos, motos y circuitos. El modo carrera permite escalar desde Moto3 hasta la élite de los 1000cc en años de competición.",
+      "tags": [
+        "MotoGP",
+        "Simulación",
+        "Motos"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#e07a00"
+    },
+    {
+      "id": 51,
+      "nombre": "Baldur's Gate 3",
+      "precio": 59.99,
+      "categoria": "rol",
+      "desarrollador": "Larian Studios",
+      "año": 2023,
+      "rating": 9.8,
+      "descripcion": "Tu grupo de aventureros lleva gusanos mentales en el cerebro y debe salvar el mundo del Plano Material. El RPG más profundo, narrativo y lleno de consecuencias jamás creado.",
+      "tags": [
+        "D&D",
+        "Táctica",
+        "Cooperativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5"
+      ],
+      "imagen_color": "#2a5a3a"
+    },
+    {
+      "id": 52,
+      "nombre": "Persona 5 Royal",
+      "precio": 59.99,
+      "categoria": "rol",
+      "desarrollador": "Atlus",
+      "año": 2019,
+      "rating": 9.5,
+      "descripcion": "Ryuji Sakamoto y los Ladrones Fantasma roban los corazones corrompidos de adultos abusivos. Un JRPG con sistema de confidentes, estilo visual único y banda sonora que define una generación.",
+      "tags": [
+        "JRPG",
+        "Estilo",
+        "Social"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#c00020"
+    },
+    {
+      "id": 53,
+      "nombre": "Final Fantasy XVI",
+      "precio": 59.99,
+      "categoria": "rol",
+      "desarrollador": "Square Enix",
+      "año": 2023,
+      "rating": 8.8,
+      "descripcion": "Clive Rosfield busca venganza en un mundo donde los Eikons son armas de destrucción masiva. Un Final Fantasy adulto, oscuro y épico con combates de acción absolutamente espectaculares.",
+      "tags": [
+        "JRPG",
+        "Acción",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5"
+      ],
+      "imagen_color": "#0a4a8a"
+    },
+    {
+      "id": 54,
+      "nombre": "Pathfinder: Wrath of the Righteous",
+      "precio": 34.99,
+      "categoria": "rol",
+      "desarrollador": "Owlcat Games",
+      "año": 2021,
+      "rating": 9.0,
+      "descripcion": "Un cruzado se convierte en comandante mitológico para sellar la Trampa de los Demonios. El cRPG más profundo de la última decade, con mitología, elecciones y consecuencias épicas.",
+      "tags": [
+        "cRPG",
+        "Táctica",
+        "D&D"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#6a2a0a"
+    },
+    {
+      "id": 55,
+      "nombre": "Divinity: Original Sin 2",
+      "precio": 39.99,
+      "categoria": "rol",
+      "desarrollador": "Larian Studios",
+      "año": 2017,
+      "rating": 9.5,
+      "descripcion": "Cuatro Fuentes buscan la Divinidad en un mundo que los considera abominaciones. El RPG táctico cooperativo que cambió el género para siempre. Cada objeto es una herramienta de combate.",
+      "tags": [
+        "Táctica",
+        "Cooperativo",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#4a0a6a"
+    },
+    {
+      "id": 56,
+      "nombre": "Dragon's Dogma 2",
+      "precio": 59.99,
+      "categoria": "rol",
+      "desarrollador": "Capcom",
+      "año": 2024,
+      "rating": 8.7,
+      "descripcion": "El Arisen regresa en un mundo vibrante donde las decisiones tienen consecuencias permanentes. Combates épicos contra bestias colosales con un sistema de Peones único.",
+      "tags": [
+        "Acción",
+        "Mundo Abierto",
+        "Fantasía"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#c07a00"
+    },
+    {
+      "id": 57,
+      "nombre": "Tyranny",
+      "precio": 14.99,
+      "categoria": "rol",
+      "desarrollador": "Obsidian Entertainment",
+      "año": 2016,
+      "rating": 8.5,
+      "descripcion": "El mal ya ganó. Sirves al Overlord Kyros como Fatebinder, ejecutando su voluntad en un mundo conquistado. Un RPG donde cada elección define si eres ejecutor, traidor o nuevo dios.",
+      "tags": [
+        "cRPG",
+        "Narrativo",
+        "Moral"
+      ],
+      "plataformas": [
+        "PC"
+      ],
+      "imagen_color": "#7a1a0a"
+    },
+    {
+      "id": 58,
+      "nombre": "Vampire: The Masquerade Bloodlines 2",
+      "precio": 49.99,
+      "categoria": "rol",
+      "desarrollador": "The Chinese Room",
+      "año": 2024,
+      "rating": 8.2,
+      "descripcion": "Seattle, 2020. Eres un vampiro recién creado en plena guerra de clanes. Intrigas, poderes de la oscuridad y una ciudad que palpita como una bestia hambrienta.",
+      "tags": [
+        "Vampiro",
+        "Narrativo",
+        "Inmersivo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#5a0a1a"
+    },
+    {
+      "id": 59,
+      "nombre": "Pillars of Eternity 2",
+      "precio": 24.99,
+      "categoria": "rol",
+      "desarrollador": "Obsidian Entertainment",
+      "año": 2018,
+      "rating": 8.9,
+      "descripcion": "El Vigilante navega un archipiélago tropical en busca de un dios desaparecido. Un cRPG de riqueza narrativa inabarcable con combate táctico y lore enciclopédico.",
+      "tags": [
+        "cRPG",
+        "Naval",
+        "Filosofía"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#2a5a8a"
+    },
+    {
+      "id": 60,
+      "nombre": "Solasta: Crown of the Magister",
+      "precio": 24.99,
+      "categoria": "rol",
+      "desarrollador": "Tactical Adventures",
+      "año": 2021,
+      "rating": 8.3,
+      "descripcion": "Un grupo de héroes explora las ruinas de una civilización perdida en el mundo de Solasta. El cRPG que implementa D&D 5ª edición con más fidelidad que cualquier otro.",
+      "tags": [
+        "D&D",
+        "Táctica",
+        "Indie"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#3a4a7a"
+    },
+    {
+      "id": 61,
+      "nombre": "Monster Hunter World: Iceborne",
+      "precio": 39.99,
+      "categoria": "rpg",
+      "desarrollador": "Capcom",
+      "año": 2019,
+      "rating": 9.5,
+      "descripcion": "El Cazador se enfrenta a Velkhana y las bestias del nuevo mundo de Hoarfrost. La expansión más monumental de Monster Hunter con criaturas que requieren estrategia y preparación meticulosa.",
+      "tags": [
+        "Caza",
+        "Cooperativo",
+        "Acción"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#4a8a9a"
+    },
+    {
+      "id": 62,
+      "nombre": "Dark Souls III",
+      "precio": 39.99,
+      "categoria": "rpg",
+      "desarrollador": "FromSoftware",
+      "año": 2016,
+      "rating": 9.3,
+      "descripcion": "El Hueco sin nombre recorre las cenizas del Vinculo de Fuego para enfrentarse a los Señores de las Cenizas. El punto culminante de la trilogía Souls. Duro, hermoso y profundamente triste.",
+      "tags": [
+        "Soulslike",
+        "Acción",
+        "Oscuro"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#3a2a5a"
+    },
+    {
+      "id": 63,
+      "nombre": "Cyberpunk 2077",
+      "precio": 39.99,
+      "categoria": "rpg",
+      "desarrollador": "CD Projekt Red",
+      "año": 2020,
+      "rating": 8.9,
+      "descripcion": "V acepta un chip que convierte su mente en el hogar de Johnny Silverhand. Night City es la ciudad más densa y viva del videojuego. Vive rápido, muere joven.",
+      "tags": [
+        "Cyberpunk",
+        "Mundo Abierto",
+        "Narrativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#f7e305"
+    },
+    {
+      "id": 64,
+      "nombre": "Diablo IV",
+      "precio": 69.99,
+      "categoria": "rpg",
+      "desarrollador": "Blizzard Entertainment",
+      "año": 2023,
+      "rating": 8.5,
+      "descripcion": "Lilith regresa al mundo de Santuario. Cinco clases con cientos de habilidades, un mundo oscuro y gothic y temporadas con contenido nuevo permanente. El ARPG de referencia.",
+      "tags": [
+        "ARPG",
+        "Oscuro",
+        "Loot"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#8a0a0a"
+    },
+    {
+      "id": 65,
+      "nombre": "The Elder Scrolls V: Skyrim Anniversary",
+      "precio": 49.99,
+      "categoria": "rpg",
+      "desarrollador": "Bethesda",
+      "año": 2021,
+      "rating": 9.0,
+      "descripcion": "El Dovahkiin despierta con el poder de los dragones en las provincias heladas de Skyrim. Una década después, sigue siendo el RPG de mundo abierto que define el género.",
+      "tags": [
+        "Mundo Abierto",
+        "Dragones",
+        "Magia"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "imagen_color": "#6a8a9a"
+    },
+    {
+      "id": 66,
+      "nombre": "Path of Exile 2",
+      "precio": 0.0,
+      "categoria": "rpg",
+      "desarrollador": "Grinding Gear Games",
+      "año": 2024,
+      "rating": 9.2,
+      "descripcion": "La oscuridad regresó a Wraeclast en una secuela que redefine el ARPG. Seis nuevas clases, un sistema de habilidades revolucionario y la profundidad de build más brutal de la industria. Free to Play.",
+      "tags": [
+        "ARPG",
+        "F2P",
+        "Hardcore"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#7a4a00"
+    },
+    {
+      "id": 67,
+      "nombre": "Nioh 2",
+      "precio": 29.99,
+      "categoria": "rpg",
+      "desarrollador": "Team Ninja",
+      "año": 2020,
+      "rating": 9.0,
+      "descripcion": "Un medio-Yokai samurai caza espíritus en el Japón del Sengoku. El soulslike más profundo en cuanto a sistemas de combate. Aprende a dominar el Ki Pulse o sufre por siempre.",
+      "tags": [
+        "Soulslike",
+        "Samurai",
+        "Yokai"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5"
+      ],
+      "imagen_color": "#8a4a2a"
+    },
+    {
+      "id": 68,
+      "nombre": "Remnant II",
+      "precio": 39.99,
+      "categoria": "rpg",
+      "desarrollador": "Gunfire Games",
+      "año": 2023,
+      "rating": 8.7,
+      "descripcion": "Un superviviente viaja a mundos generados proceduralmente para luchar contra la Raíz. El soulslike de disparos más sorprendente del año con jefes diseñados para desafiar la mente.",
+      "tags": [
+        "Soulslike",
+        "Disparos",
+        "Cooperativo"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#2a5a4a"
+    },
+    {
+      "id": 69,
+      "nombre": "Greedfall 2",
+      "precio": 34.99,
+      "categoria": "rpg",
+      "desarrollador": "Spiders",
+      "año": 2024,
+      "rating": 7.8,
+      "descripcion": "Una nueva expedicionaria llega a Teer Fradee buscando la cura de la Malichor. Un RPG con diplomacia, romance y un sistema de facciones donde las palabras evitan tantas batallas como la espada.",
+      "tags": [
+        "Diplomacia",
+        "Facciones",
+        "Acción"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#5a7a3a"
+    },
+    {
+      "id": 70,
+      "nombre": "Outward",
+      "precio": 24.99,
+      "categoria": "rpg",
+      "desarrollador": "Nine Dots Studio",
+      "año": 2019,
+      "rating": 8.0,
+      "descripcion": "No eres el elegido. Eres un viajero normal que debe sobrevivir en un mundo hostil con hambre, sueño, enfermedades y deudas. El RPG de supervivencia más brutal y auténtico del mercado.",
+      "tags": [
+        "Supervivencia",
+        "Cooperativo",
+        "Indie"
+      ],
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "imagen_color": "#7a6a20"
+    }
+  ],
+  "stats": {
+    "total": 70,
+    "por_categoria": {
+      "terror": 10,
+      "accion": 10,
+      "aventura": 10,
+      "simulador": 10,
+      "carreras": 10,
+      "rol": 10,
+      "rpg": 10
+    },
+    "precio_promedio": 42.99,
+    "precio_min": 0.0,
+    "precio_max": 69.99
+  },
+  "categories": {
+    "terror": {
+      "label": "Terror",
+      "icon": "💀",
+      "color": "#8b0000"
+    },
+    "accion": {
+      "label": "Acción",
+      "icon": "⚔️",
+      "color": "#c00000"
+    },
+    "aventura": {
+      "label": "Aventura",
+      "icon": "🗺️",
+      "color": "#c07a00"
+    },
+    "simulador": {
+      "label": "Simulador",
+      "icon": "🎮",
+      "color": "#1a4a8a"
+    },
+    "carreras": {
+      "label": "Carreras",
+      "icon": "🏎️",
+      "color": "#e07000"
+    },
+    "rol": {
+      "label": "Rol",
+      "icon": "🧙",
+      "color": "#2a5a3a"
+    },
+    "rpg": {
+      "label": "RPG",
+      "icon": "🐉",
+      "color": "#6a0a0a"
+    }
+  }
+}

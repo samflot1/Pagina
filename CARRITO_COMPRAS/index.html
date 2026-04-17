@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVault — Tu Tienda de Videojuegos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES & RESET ─────────────────────────────────── */
+:root {
+  --bg: #050508;
+  --bg2: #0d0d14;
+  --bg3: #12121c;
+  --surface: #1a1a28;
+  --surface2: #22223a;
+  --border: rgba(255,255,255,0.06);
+  --border-glow: rgba(255,255,255,0.15);
+  --text: #e8e8f0;
+  --text-muted: #7878a0;
+  --text-dim: #4a4a6a;
+  --accent: #ff4060;
+  --accent2: #ff7c40;
+  --gold: #ffd700;
+  --cyan: #00e5ff;
+  --green: #39ff14;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --cat-color: #ff4060;
+  --nav-h: 72px;
+  --radius: 12px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ── NAVBAR ────────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(5,5,8,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  gap: 2rem;
+  z-index: 500;
+  transition: border-color var(--transition);
+}
+
+#navbar.scrolled {
+  border-bottom-color: rgba(255,64,96,0.3);
+  box-shadow: 0 0 40px rgba(255,64,96,0.08);
+}
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 0 20px rgba(255,64,96,0.4);
+  animation: logo-pulse 3s ease-in-out infinite;
+}
+@keyframes logo-pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(255,64,96,0.4); }
+  50% { box-shadow: 0 0 35px rgba(255,64,96,0.7), 0 0 60px rgba(255,64,96,0.2); }
+}
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.logo-text span { color: var(--accent); }
+
+/* Search */
+.search-wrap {
+  flex: 1; max-width: 360px;
+  position: relative;
+}
+#searchInput {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 0.5rem 1rem 0.5rem 2.8rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+#searchInput::placeholder { color: var(--text-dim); }
+#searchInput:focus {
+  border-color: rgba(255,64,96,0.5);
+  box-shadow: 0 0 0 3px rgba(255,64,96,0.1);
+}
+.search-icon {
+  position: absolute; left: 1rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim); font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* Nav actions */
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+
+.nav-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  padding: 0.4rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.5px;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+#cartBtn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: 10px;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: all var(--transition);
+  position: relative;
+  letter-spacing: 0.5px;
+}
+#cartBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,64,96,0.4);
+}
+#cartBtn:active { transform: translateY(0); }
+#cartCount {
+  background: white; color: var(--accent);
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800;
+  transition: transform 0.2s;
+}
+#cartCount.bump {
+  animation: bump 0.3s ease;
+}
+@keyframes bump {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+/* ── HERO ──────────────────────────────────────────────── */
+#hero {
+  margin-top: var(--nav-h);
+  height: 340px;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 0 3rem;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,64,96,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(255,124,64,0.08) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,64,96,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,64,96,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 600px;
+  animation: hero-in 0.8s ease both;
+}
+@keyframes hero-in {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.hero-title .glow {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(255,64,96,0.5);
+}
+
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex; gap: 2rem;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+/* floating chips hero */
+.hero-chips {
+  position: absolute; right: 3rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 0.8rem;
+  z-index: 1;
+  animation: hero-in 0.8s 0.2s ease both;
+}
+.hero-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 0.5rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 0.5rem;
+  animation: float-chip linear infinite;
+}
+.hero-chip:nth-child(1) { animation-duration: 6s; animation-delay: 0s; }
+.hero-chip:nth-child(2) { animation-duration: 7s; animation-delay: -2s; }
+.hero-chip:nth-child(3) { animation-duration: 5.5s; animation-delay: -4s; }
+.hero-chip:nth-child(4) { animation-duration: 6.5s; animation-delay: -1s; }
+.hero-chip:nth-child(5) { animation-duration: 7.5s; animation-delay: -3s; }
+@keyframes float-chip {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── CATEGORY BAR ──────────────────────────────────────── */
+#catBar {
+  position: sticky; top: var(--nav-h); z-index: 400;
+  background: rgba(5,5,8,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#catBar::-webkit-scrollbar { display:none; }
+
+.cat-btn {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  padding: 0.9rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: all var(--transition);
+  position: relative;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.cat-btn::after {
+  content: '';
+  position: absolute; bottom: 0; left: 50%; right: 50%;
+  height: 2px;
+  background: var(--cat-color);
+  transition: all var(--transition);
+  border-radius: 2px;
+}
+.cat-btn:hover {
+  color: var(--text);
+  border-color: var(--border-glow);
+}
+.cat-btn.active {
+  color: white;
+  border-color: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+}
+.cat-btn.active::after {
+  left: 12px; right: 12px;
+  background: var(--cat-color);
+  box-shadow: 0 0 12px var(--cat-color);
+}
+
+/* ── MAIN LAYOUT ───────────────────────────────────────── */
+#main {
+  display: flex; gap: 0;
+  max-width: 100%; min-height: calc(100vh - var(--nav-h) - 56px);
+}
+
+/* ── PRODUCTS SECTION ──────────────────────────────────── */
+#productsSection {
+  flex: 1; padding: 2.5rem 2rem;
+}
+
+.section-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap; gap: 1rem;
+}
+
+#categoryTitle {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 3px;
+  line-height: 1;
+  position: relative;
+}
+#categoryTitle .cat-icon { margin-right: 0.3rem; }
+#categoryTitle .count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-left: 0.8rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.sort-wrap { display: flex; align-items: center; gap: 0.8rem; }
+.sort-label {
+  font-size: 0.85rem; color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+#sortSelect {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── PRODUCTS GRID ─────────────────────────────────────── */
+#productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── GAME CARD ─────────────────────────────────────────── */
+.game-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  display: flex; flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  animation: card-in 0.5s ease both;
+  cursor: pointer;
+}
+@keyframes card-in {
+  from { opacity:0; transform: translateY(20px) scale(0.97); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.game-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: var(--card-accent, var(--border-glow));
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5),
+              0 0 0 1px var(--card-accent, transparent),
+              0 0 30px -10px var(--card-accent, transparent);
+}
+
+/* Card header with color band */
+.card-header {
+  height: 130px;
+  position: relative; overflow: hidden;
+  flex-shrink: 0;
+}
+.card-header-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    var(--card-accent, #333) 0%,
+    rgba(0,0,0,0.8) 100%);
+  opacity: 0.3;
+  transition: opacity var(--transition);
+}
+.game-card:hover .card-header-bg { opacity: 0.5; }
+
+.card-header-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+  background-size: 20px 20px;
+}
+
+.card-header-title {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.card-year {
+  position: absolute; top: 0.8rem; right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.4);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.card-rating {
+  position: absolute; top: 0.8rem; left: 0.8rem;
+  display: flex; align-items: center; gap: 0.3rem;
+  background: rgba(0,0,0,0.6);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.card-rating::before { content: '★'; }
+
+/* Card body */
+.card-body {
+  padding: 1rem; flex: 1;
+  display: flex; flex-direction: column; gap: 0.7rem;
+}
+
+.card-dev {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.tag {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.card-platforms {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+}
+.platform {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: rgba(255,255,255,0.3);
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Card footer */
+.card-footer {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem;
+}
+.card-price {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.card-price.free { color: var(--green); font-size: 1.2rem; margin-top: 4px; }
+.card-price sup { font-size: 0.9rem; vertical-align: super; margin-right: 1px; }
+
+.btn-add {
+  background: linear-gradient(135deg, var(--card-accent, var(--accent)), rgba(0,0,0,0.3));
+  border: 1px solid var(--card-accent, var(--accent));
+  border-radius: 8px;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.4rem;
+  transition: all var(--transition);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.btn-add:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,255,255,0.15);
+}
+.btn-add:active { transform: scale(0.97); }
+.btn-add .add-icon { font-size: 1rem; }
+
+/* ── SEARCH RESULTS ────────────────────────────────────── */
+#searchBanner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: none;
+  align-items: center; gap: 1rem;
+  animation: card-in 0.3s ease both;
+}
+#searchBanner.visible { display: flex; }
+.search-query-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.search-query-label span { color: var(--accent); font-weight: 700; }
+#clearSearch {
+  margin-left: auto;
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text-muted);
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-body); font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+#clearSearch:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── EMPTY STATE ───────────────────────────────────────── */
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.empty-state .big { font-size: 4rem; margin-bottom: 1rem; }
+.empty-state p { font-size: 1rem; }
+
+/* ── CART MODAL ────────────────────────────────────────── */
+#cartOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 800;
+  display: none; align-items: flex-start; justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#cartOverlay.open { display: flex; opacity: 1; }
+
+#cartPanel {
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  width: min(480px, 100vw);
+  height: 100vh;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+#cartOverlay.open #cartPanel { transform: translateX(0); }
+
+.cart-header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.cart-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+.cart-close {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text-muted);
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer;
+  transition: all var(--transition);
+}
+.cart-close:hover { border-color: var(--accent); color: var(--accent); }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+
+.cart-empty {
+  text-align: center; padding: 4rem 2rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.cart-empty .big { font-size: 3rem; margin-bottom: 1rem; }
+
+.cart-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  animation: card-in 0.3s ease both;
+}
+.cart-item-color {
+  width: 44px; height: 44px; border-radius: 8px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+  font-weight: 700; font-size: 0.9rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cart-item-price {
+  font-family: var(--font-mono);
+  font-size: 0.8rem; color: var(--text-muted);
+  margin-top: 2px;
+}
+.cart-item-controls {
+  display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+}
+.qty-btn {
+  width: 28px; height: 28px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; cursor: pointer;
+  transition: all 0.2s;
+}
+.qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+.qty-num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem; width: 24px; text-align: center;
+}
+.cart-item-subtotal {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  width: 60px; text-align: right; flex-shrink: 0;
+}
+.btn-remove {
+  background: none; border: none; color: var(--text-dim);
+  cursor: pointer; font-size: 0.9rem; padding: 4px;
+  transition: color 0.2s; border-radius: 4px;
+  flex-shrink: 0;
+}
+.btn-remove:hover { color: var(--accent); }
+
+.cart-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.2rem 1.5rem;
+  flex-shrink: 0;
+}
+.cart-summary { margin-bottom: 1rem; }
+.cart-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.35rem 0;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.cart-row.total {
+  font-family: var(--font-display);
+  font-size: 1.6rem; letter-spacing: 1px;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem; padding-top: 0.8rem;
+}
+.cart-row.total .label { color: var(--text-muted); font-size: 0.9rem; font-family: var(--font-body); }
+
+.btn-checkout {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: 12px;
+  color: white; padding: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem; letter-spacing: 2px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.btn-checkout::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.btn-checkout:hover::after { transform: translateX(100%); }
+.btn-checkout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255,64,96,0.4);
+}
+.btn-checkout:disabled {
+  opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none;
+}
+
+/* ── NOTIFICATION ──────────────────────────────────────── */
+#notifContainer {
+  position: fixed; bottom: 2rem; right: 2rem;
+  z-index: 999; display: flex; flex-direction: column; gap: 0.5rem;
+  pointer-events: none;
+}
+.notif {
+  background: var(--bg2);
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex; align-items: center; gap: 0.6rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  animation: notif-in 0.4s cubic-bezier(0.4,0,0.2,1) both;
+  transform-origin: bottom right;
+  min-width: 220px;
+}
+.notif.out {
+  animation: notif-out 0.3s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes notif-in {
+  from { opacity:0; transform: scale(0.8) translateY(20px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
+@keyframes notif-out {
+  from { opacity:1; transform: scale(1) translateY(0); }
+  to { opacity:0; transform: scale(0.8) translateY(10px); }
+}
+.notif-icon { font-size: 1.1rem; }
+.notif-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  margin-left: auto;
+  box-shadow: 0 0 8px var(--green);
+}
+.notif.error .notif-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+/* ── CHECKOUT SUCCESS ──────────────────────────────────── */
+#successOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+  text-align: center;
+}
+#successOverlay.open { display: flex; }
+.success-icon {
+  font-size: 5rem;
+  animation: success-bounce 0.6s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes success-bounce {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.success-title {
+  font-family: var(--font-display);
+  font-size: 3rem; letter-spacing: 3px;
+  color: var(--green);
+  text-shadow: 0 0 40px rgba(57,255,20,0.4);
+}
+.success-sub { color: var(--text-muted); font-size: 1.1rem; }
+.success-total {
+  font-family: var(--font-display);
+  font-size: 2rem; color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.8rem 2rem; border-radius: 12px;
+  background: var(--surface);
+}
+#successClose {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: 10px;
+  color: white; padding: 0.8rem 2rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem; letter-spacing: 2px;
+  cursor: pointer; transition: all var(--transition);
+}
+#successClose:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,64,96,0.4); }
+
+/* ── FOOTER ────────────────────────────────────────────── */
+#footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1rem; letter-spacing: 2px;
+  color: var(--text-muted);
+}
+.footer-logo span { color: var(--accent); }
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  #navbar { padding: 0 1rem; gap: 0.8rem; }
+  .logo-text { font-size: 1.3rem; }
+  .search-wrap { max-width: 200px; }
+  #hero { padding: 0 1.5rem; height: 280px; }
+  .hero-chips { display: none; }
+  #productsSection { padding: 1.5rem 1rem; }
+  #productsGrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .hero-stats { gap: 1rem; }
+}
+@media (max-width: 500px) {
+  .search-wrap { display: none; }
+  #productsGrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">🎮</div>
+    <div class="logo-text">GAME<span>VAULT</span></div>
+  </a>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar juego..." autocomplete="off">
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" id="wishlistBtn">♡ Lista de deseos</button>
+    <button id="cartBtn">
+      🛒 Carrito <span id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">// NUEVA COLECCIÓN 2024–2025</div>
+    <h1 class="hero-title">TU PRÓXIMA<br><span class="glow">AVENTURA</span><br>TE ESPERA</h1>
+    <p class="hero-sub">70 títulos cuidadosamente seleccionados en 7 géneros. Desde terror psicológico hasta RPGs épicos.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="statGames">70</div>
+        <div class="hero-stat-label">Juegos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">Géneros</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="statAvg">$43</div>
+        <div class="hero-stat-label">Precio Prom.</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-chips" id="heroChips">
+    <div class="hero-chip"><span class="chip-dot" style="background:#8b0000"></span>Resident Evil 4</div>
+    <div class="hero-chip"><span class="chip-dot" style="background:#c0a030"></span>Elden Ring</div>
+    <div class="hero-chip"><span class="chip-dot" style="background:#2a5a3a"></span>Baldur's Gate 3</div>
+    <div class="hero-chip"><span class="chip-dot" style="background:#e07000"></span>Forza Horizon 5</div>
+    <div class="hero-chip"><span class="chip-dot" style="background:#c00020"></span>Persona 5</div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORY BAR ═══════════════ -->
+<div id="catBar"></div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div id="main">
+  <section id="productsSection">
+    <div class="section-header">
+      <h2 id="categoryTitle">
+        <span class="cat-icon"></span>
+        <span class="cat-label">Todos los juegos</span>
+        <span class="count" id="countLabel"></span>
+      </h2>
+      <div class="sort-wrap">
+        <span class="sort-label">ORDENAR:</span>
+        <select id="sortSelect">
+          <option value="default">Relevancia</option>
+          <option value="price-asc">Precio ↑</option>
+          <option value="price-desc">Precio ↓</option>
+          <option value="rating">Rating</option>
+          <option value="year">Más nuevo</option>
+          <option value="name">A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="searchBanner">
+      <span class="search-query-label">Resultados para: <span id="searchQueryLabel"></span></span>
+      <button id="clearSearch">✕ Limpiar</button>
+    </div>
+
+    <div id="productsGrid"></div>
+  </section>
+</div>
+
+<!-- ═══════════════ CART PANEL ═══════════════ -->
+<div id="cartOverlay">
+  <div id="cartPanel">
+    <div class="cart-header">
+      <div class="cart-title">🛒 CARRITO</div>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="big">🎮</div>
+        <p>Tu carrito está vacío.<br>Agrega un juego para comenzar.</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="cart-row">
+          <span>Descuento</span>
+          <span id="cartDiscount" style="color:var(--green)">—</span>
+        </div>
+        <div class="cart-row total">
+          <span class="label">TOTAL</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn" disabled>FINALIZAR COMPRA</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SUCCESS ═══════════════ -->
+<div id="successOverlay">
+  <div class="success-icon">✅</div>
+  <div class="success-title">¡COMPRA EXITOSA!</div>
+  <p class="success-sub">Gracias por tu compra en GameVault.</p>
+  <div class="success-total" id="successTotal"></div>
+  <button id="successClose">VOLVER A LA TIENDA</button>
+</div>
+
+<!-- ═══════════════ NOTIFICATIONS ═══════════════ -->
+<div id="notifContainer"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer id="footer">
+  <div class="footer-logo">GAME<span>VAULT</span></div>
+  <div>Datos generados con Python · 70 juegos · 7 géneros</div>
+  <div>© 2025 GameVault — Todos los derechos reservados</div>
+</footer>
+
+<!-- ═══════════════ SCRIPT (lógica conectada al Python backend) ═══════════════ -->
+<script>
+/* ─── CATÁLOGO: generado por games_data.py (Python) ─── */
+/* El objeto CATALOG_DATA refleja exactamente la salida de serialize_catalog() */
+const CATALOG_DATA = {
+  categories: {
+    terror:    { label: "Terror",    icon: "💀", color: "#8b0000" },
+    accion:    { label: "Acción",    icon: "⚔️",  color: "#cc2200" },
+    aventura:  { label: "Aventura",  icon: "🗺️",  color: "#c07a00" },
+    simulador: { label: "Simulador", icon: "🎮",  color: "#1a6aaa" },
+    carreras:  { label: "Carreras",  icon: "🏎️",  color: "#e07000" },
+    rol:       { label: "Rol",       icon: "🧙",  color: "#2a7a4a" },
+    rpg:       { label: "RPG",       icon: "🐉",  color: "#8a0a0a" },
+  },
+  /* Catálogo completo — Python dataclass → JSON → aquí */
+  games: [
+    // TERROR
+    {id:1,nombre:"Resident Evil 4 Remake",precio:59.99,categoria:"terror",desarrollador:"Capcom",año:2023,rating:9.3,descripcion:"El agente Leon S. Kennedy es enviado a rescatar a la hija del presidente en un pueblo europeo plagado de una secta religiosa y criaturas mutadas. Un remake perfecto que redefine el survival horror moderno.",tags:["Survival","Horror","Acción"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8b0000"},
+    {id:2,nombre:"Silent Hill 2 Remake",precio:69.99,categoria:"terror",desarrollador:"Bloober Team",año:2024,rating:9.1,descripcion:"James Sunderland viaja a Silent Hill tras recibir una carta de su esposa muerta. Una pesadilla psicológica envuelta en niebla donde los monstruos reflejan las culpas internas del protagonista.",tags:["Psicológico","Horror","Atmosférico"],plataformas:["PC","PS5"],imagen_color:"#4a0a6b"},
+    {id:3,nombre:"Amnesia: The Bunker",precio:29.99,categoria:"terror",desarrollador:"Frictional Games",año:2023,rating:8.2,descripcion:"Atrapado en un búnker de la Primera Guerra Mundial con un monstruo que acecha en la oscuridad. Sobrevive con recursos limitados, ingenio y el sonido de tus propios latidos.",tags:["Survival","Horror","Sigilo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#1a1a0a"},
+    {id:4,nombre:"Alan Wake 2",precio:59.99,categoria:"terror",desarrollador:"Remedy Entertainment",año:2023,rating:9.4,descripcion:"El escritor Alan Wake lleva 13 años atrapado en el Lugar Oscuro. Una odisea de terror narrativo donde realidad y ficción se fusionan en una experiencia única y aterradora.",tags:["Horror","Narrativo","Thriller"],plataformas:["PC","PS5","Xbox"],imagen_color:"#0a1a2a"},
+    {id:5,nombre:"Outlast Trials",precio:39.99,categoria:"terror",desarrollador:"Red Barrels",año:2024,rating:8.0,descripcion:"En plena Guerra Fría, prisioneros son sometidos a experimentos de lavado de cerebro. Sobrevive solo o con amigos en una pesadilla de terror cooperativo absolutamente despiadado.",tags:["Horror","Cooperativo","Sigilo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#2a0a0a"},
+    {id:6,nombre:"Dead Space Remake",precio:59.99,categoria:"terror",desarrollador:"EA Motive",año:2023,rating:9.0,descripcion:"Isaac Clarke desembarca en la USG Ishimura para descubrir una masacre perpetrada por los Necromorphs. El espacio nunca fue tan aterrador. Desmémbralos o muere.",tags:["Sci-Fi Horror","Acción","Survival"],plataformas:["PC","PS5","Xbox"],imagen_color:"#0a2a1a"},
+    {id:7,nombre:"The Callisto Protocol",precio:34.99,categoria:"terror",desarrollador:"Striking Distance",año:2022,rating:7.5,descripcion:"Jacob Lee despierta en la prisión de máxima seguridad de Callisto, la luna de Júpiter. Una pesadilla sci-fi visceral y brutal con un sistema de combate cuerpo a cuerpo devastador.",tags:["Sci-Fi Horror","Acción","Aventura"],plataformas:["PC","PS5","Xbox"],imagen_color:"#1a0a3a"},
+    {id:8,nombre:"Layers of Fear",precio:24.99,categoria:"terror",desarrollador:"Bloober Team",año:2023,rating:7.8,descripcion:"Un pintor enloquecido obsesionado con su obra maestra. Una actriz que no puede escapar de su pasado. Dos historias entrelazadas en una mansión que vive y respira miedo.",tags:["Psicológico","Horror","Artístico"],plataformas:["PC","PS5","Xbox"],imagen_color:"#3a1a0a"},
+    {id:9,nombre:"Signalis",precio:19.99,categoria:"terror",desarrollador:"rose-engine",año:2022,rating:9.0,descripcion:"LSTR-512 busca a su compañera perdida en una colonia minera olvidada. Un survival horror retro con una narrativa poética y perturbadora sobre el amor, la memoria y el ciclo eterno.",tags:["Retro","Horror","Narrativo"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#0a1a3a"},
+    {id:10,nombre:"Dread Templar",precio:14.99,categoria:"terror",desarrollador:"T19 Games",año:2022,rating:8.1,descripcion:"Un cazador de demonios descarga su venganza a ritmo de metal. FPS retro inspirado en los clásicos de los 90, con oleadas de monstruos, secretos ocultos y una banda sonora que destroza.",tags:["FPS","Retro","Horror"],plataformas:["PC"],imagen_color:"#2a0a1a"},
+    // ACCIÓN
+    {id:11,nombre:"God of War Ragnarök",precio:69.99,categoria:"accion",desarrollador:"Santa Monica Studio",año:2022,rating:9.5,descripcion:"Kratos y Atreus se enfrentan al apocalipsis nórdico. Un viaje épico por los nueve reinos donde padre e hijo deben confrontar sus destinos y la cólera de los dioses.",tags:["Acción","Aventura","Mitología"],plataformas:["PS5","PC"],imagen_color:"#c0722a"},
+    {id:12,nombre:"Devil May Cry 5",precio:29.99,categoria:"accion",desarrollador:"Capcom",año:2019,rating:9.4,descripcion:"Nero, Dante y V se unen para derrotar a Urizen, el Rey Demonio. El hack and slash más estilizado de la historia. Stylish!",tags:["Hack & Slash","Estilo","Rock"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c00000"},
+    {id:13,nombre:"Sekiro: Shadows Die Twice",precio:59.99,categoria:"accion",desarrollador:"FromSoftware",año:2019,rating:9.4,descripcion:"Shinobi de un solo brazo busca vengar a su señor en el Japón feudal. Domina el arte del deflect o sufre la muerte repetida. La maestría tiene su recompensa.",tags:["Samurai","Difícil","Acción"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8a6a20"},
+    {id:14,nombre:"Doom Eternal",precio:39.99,categoria:"accion",desarrollador:"id Software",año:2020,rating:9.1,descripcion:"El Doom Slayer regresa para destruir el ejército del infierno. El FPS más frenético y visceral que existe. Mata, saquea, no te detengas. La velocidad es supervivencia.",tags:["FPS","Metal","Brutal"],plataformas:["PC","PS5","Xbox"],imagen_color:"#b02000"},
+    {id:15,nombre:"Cyberpunk 2077: Phantom Liberty",precio:49.99,categoria:"accion",desarrollador:"CD Projekt Red",año:2023,rating:9.2,descripcion:"V se convierte en agente encubierto en Dogtown para rescatar a la presidenta de la NUSA. La expansión que redimió a Cyberpunk con una historia de espionaje deslumbrante.",tags:["Cyberpunk","RPG","Mundo Abierto"],plataformas:["PC","PS5","Xbox"],imagen_color:"#f7e305"},
+    {id:16,nombre:"Batman: Arkham Knight",precio:19.99,categoria:"accion",desarrollador:"Rocksteady Studios",año:2015,rating:9.0,descripcion:"Batman enfrenta su mayor amenaza: el Caballero de Arkham y un Gotham tomada por los supervillanos. El finale épico de la trilogía incluye el Batimóvil en su máximo esplendor.",tags:["Superhéroe","Mundo Abierto","Sigilo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#1a1a2a"},
+    {id:17,nombre:"Ghostrunner 2",precio:34.99,categoria:"accion",desarrollador:"One More Level",año:2023,rating:8.7,descripcion:"Jack regresa como Ghostrunner con nuevas habilidades en un mundo cyberpunk post-apocalíptico. Mata en un golpe, muere en uno. La velocidad y la precisión son tu única religión.",tags:["Cyberpunk","Plataformas","Hardcore"],plataformas:["PC","PS5","Xbox"],imagen_color:"#00e5ff"},
+    {id:18,nombre:"Metal Gear Solid V",precio:29.99,categoria:"accion",desarrollador:"Konami",año:2015,rating:9.1,descripcion:"Big Boss construye una nación de soldados sin patria mientras busca venganza. El pináculo del sigilo y la libertad táctica. Cada misión tiene mil soluciones posibles.",tags:["Sigilo","Mundo Abierto","Táctica"],plataformas:["PC","PS5","Xbox"],imagen_color:"#4a6a20"},
+    {id:19,nombre:"Bayonetta 3",precio:59.99,categoria:"accion",desarrollador:"PlatinumGames",año:2022,rating:8.5,descripcion:"La bruja más poderosa del universo se enfrenta a criaturas de dimensiones alternativas. Combate salvaje, fanservice descarado y una narrativa multiversal completamente delirante.",tags:["Hack & Slash","Estilo","Fantasía"],plataformas:["Switch"],imagen_color:"#9a0a9a"},
+    {id:20,nombre:"Returnal",precio:59.99,categoria:"accion",desarrollador:"Housemarque",año:2021,rating:8.8,descripcion:"Selene aterrizó en Átropos y no puede escapar del ciclo de muerte y resurrección. Un roguelite de ciencia ficción con combates febriles y una narrativa kafkiana absorbente.",tags:["Roguelite","Sci-Fi","Difícil"],plataformas:["PC","PS5"],imagen_color:"#00c5b5"},
+    // AVENTURA
+    {id:21,nombre:"The Legend of Zelda: TotK",precio:69.99,categoria:"aventura",desarrollador:"Nintendo",año:2023,rating:9.5,descripcion:"Link explora los cielos, la superficie y las profundidades de Hyrule. La creatividad del juego es virtualmente ilimitada: construye máquinas, fusiona objetos, derrota a Ganon.",tags:["Mundo Abierto","Sandbox","Fantasía"],plataformas:["Switch"],imagen_color:"#3a7a2a"},
+    {id:22,nombre:"Red Dead Redemption 2",precio:39.99,categoria:"aventura",desarrollador:"Rockstar Games",año:2018,rating:9.7,descripcion:"Arthur Morgan y la banda Van der Linde huyen de una América que los condena. La obra maestra del mundo abierto. Una elegía al salvaje oeste con una narrativa desgarradora.",tags:["Mundo Abierto","Western","Drama"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8a4a10"},
+    {id:23,nombre:"Elden Ring",precio:59.99,categoria:"aventura",desarrollador:"FromSoftware",año:2022,rating:9.5,descripcion:"El Empyrean sin Gracia deambula por las Tierras Intermedias buscando los fragmentos del Anillo Áureo. El RPG de acción definitivo: enorme, brutal y repleto de secretos.",tags:["RPG","Mundo Abierto","Soulslike"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c0a030"},
+    {id:24,nombre:"Horizon Forbidden West",precio:59.99,categoria:"aventura",desarrollador:"Guerrilla Games",año:2022,rating:9.0,descripcion:"Aloy viaja al oeste para detener una plaga que amenaza con exterminar toda vida. Un mundo postapocalíptico habitado por máquinas que es una maravilla visual y narrativa.",tags:["Mundo Abierto","Sci-Fi","Acción"],plataformas:["PS5","PC"],imagen_color:"#c07a00"},
+    {id:25,nombre:"Ghost of Tsushima",precio:49.99,categoria:"aventura",desarrollador:"Sucker Punch",año:2020,rating:9.3,descripcion:"Jin Sakai lucha por liberarse de sus principios de samurai para salvar su isla. Un poema visual ambientado en el Japón feudal con duelos épicos y naturaleza sublime.",tags:["Samurai","Mundo Abierto","Acción"],plataformas:["PS5","PC"],imagen_color:"#c05020"},
+    {id:26,nombre:"Death Stranding 2",precio:69.99,categoria:"aventura",desarrollador:"Kojima Productions",año:2025,rating:9.2,descripcion:"Sam regresa para conectar a una humanidad fragmentada a través de un mundo inhóspito. El segundo acto de la odisea de Hideo Kojima es aún más ambicioso y perturbador.",tags:["Indie","Narrativo","Experimental"],plataformas:["PS5"],imagen_color:"#2a5a7a"},
+    {id:27,nombre:"The Witcher 3: Wild Hunt",precio:39.99,categoria:"aventura",desarrollador:"CD Projekt Red",año:2015,rating:9.8,descripcion:"Geralt de Rivia busca a su hija adoptiva Ciri a través de un mundo en guerra. La mejor narrativa secundaria de los videojuegos. Cada decisión tiene consecuencias reales.",tags:["RPG","Mundo Abierto","Fantasía"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#5a4a10"},
+    {id:28,nombre:"Hogwarts Legacy",precio:59.99,categoria:"aventura",desarrollador:"Avalanche Software",año:2023,rating:8.5,descripcion:"Explora Hogwarts en el siglo XIX con un mago capaz de dominar magia antigua y prohibida. El simulador de ser un estudiante de mago que todos soñábamos desde niños.",tags:["Magia","Mundo Abierto","Harry Potter"],plataformas:["PC","PS5","Xbox"],imagen_color:"#3a0a7a"},
+    {id:29,nombre:"Star Wars Jedi: Survivor",precio:49.99,categoria:"aventura",desarrollador:"Respawn Entertainment",año:2023,rating:8.9,descripcion:"Cal Kestis continúa su huida del Imperio mientras descubre las ruinas de una civilización perdida. Combate de sable preciso, mundos hermosos y una historia emocionante.",tags:["Soulslike","Sci-Fi","Star Wars"],plataformas:["PC","PS5","Xbox"],imagen_color:"#1a4a6a"},
+    {id:30,nombre:"Immortals Fenyx Rising",precio:29.99,categoria:"aventura",desarrollador:"Ubisoft",año:2020,rating:8.0,descripcion:"Fenyx, un humano con poderes divinos, debe salvar a los dioses griegos de la maldición de Tifón. Una aventura mitológica colorida con humor irreverente y puzzles ingeniosos.",tags:["Mitología","Mundo Abierto","Humor"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#d4a000"},
+    // SIMULADOR
+    {id:31,nombre:"Microsoft Flight Simulator 2024",precio:69.99,categoria:"simulador",desarrollador:"Asobo Studio",año:2024,rating:9.2,descripcion:"Vuela cualquier aeronave sobre una recreación fotorrealista de la Tierra entera. Desde ultraligeros hasta Airbus A380, con meteorología en tiempo real y aeropuertos de todo el mundo.",tags:["Piloto","Realista","Sandbox"],plataformas:["PC","Xbox"],imagen_color:"#1a4a8a"},
+    {id:32,nombre:"Cities: Skylines 2",precio:49.99,categoria:"simulador",desarrollador:"Colossal Order",año:2023,rating:7.5,descripcion:"Diseña, construye y gestiona la ciudad de tus sueños. Gestiona transporte, economía, zonas y el bienestar de tus ciudadanos en el simulador urbano más complejo jamás creado.",tags:["Ciudad","Gestión","Sandbox"],plataformas:["PC"],imagen_color:"#2a7a3a"},
+    {id:33,nombre:"Stardew Valley",precio:14.99,categoria:"simulador",desarrollador:"ConcernedApe",año:2016,rating:9.5,descripcion:"Abandona tu vida en la corporación y hereda la granja de tu abuelo. Cultiva, cría animales, explora minas, enamórate y construye la vida simple que siempre quisiste.",tags:["Granja","Relajante","Indie"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#4a8a20"},
+    {id:34,nombre:"Planet Zoo",precio:34.99,categoria:"simulador",desarrollador:"Frontier Developments",año:2019,rating:9.1,descripcion:"Diseña el zoológico perfecto donde cada animal tiene necesidades físicas y psicológicas reales. La gestión de hábitats, empleados y visitantes nunca fue tan profunda.",tags:["Zoológico","Gestión","Animales"],plataformas:["PC"],imagen_color:"#3a7a4a"},
+    {id:35,nombre:"Euro Truck Simulator 2",precio:19.99,categoria:"simulador",desarrollador:"SCS Software",año:2012,rating:9.0,descripcion:"Conduce por las autopistas de Europa entregando carga de ciudad en ciudad. El simulador de camiones más meditativo y relajante que existe. La soledad de la carretera tiene su encanto.",tags:["Camiones","Europa","Relajante"],plataformas:["PC"],imagen_color:"#c07a30"},
+    {id:36,nombre:"Farming Simulator 25",precio:34.99,categoria:"simulador",desarrollador:"Giants Software",año:2024,rating:7.8,descripcion:"Gestiona una granja moderna con más de 400 máquinas agrícolas reales. Cultiva, cosecha, cría ganado y expande tu empresa agrícola en tres entornos completamente diferentes.",tags:["Granja","Maquinaria","Cooperativo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8a7a20"},
+    {id:37,nombre:"Two Point Campus",precio:24.99,categoria:"simulador",desarrollador:"Two Point Studios",año:2022,rating:8.5,descripcion:"Construye y gestiona una universidad desde cero con cursos como la alquimia, la caballería y la gastronomía espacial. Humor británico y profundidad estratégica en partes iguales.",tags:["Universidad","Gestión","Humor"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#4a8a7a"},
+    {id:38,nombre:"Kerbal Space Program 2",precio:49.99,categoria:"simulador",desarrollador:"Intercept Games",año:2023,rating:7.9,descripcion:"Diseña cohetes, satélites y estaciones espaciales para llevar a los Kerbals al cosmos. La física es real, los fracasos son épicos y el conocimiento que adquieres es genuino.",tags:["Espacio","Física","Sandbox"],plataformas:["PC"],imagen_color:"#1a2a5a"},
+    {id:39,nombre:"House Flipper 2",precio:24.99,categoria:"simulador",desarrollador:"Empyrean",año:2023,rating:8.0,descripcion:"Compra casas destrozadas, complétalas y véndelas con beneficio. El ASMR de arreglar, pintar, limpiar y decorar viviendas es sorprendentemente adictivo y satisfactorio.",tags:["Casa","Decoración","Relajante"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c0a080"},
+    {id:40,nombre:"Surgeon Simulator 2",precio:19.99,categoria:"simulador",desarrollador:"Bossa Studios",año:2020,rating:7.5,descripcion:"Opera a pacientes con controles intencionalmente torpes en escenarios completamente absurdos. Un sandbox cooperativo de cirugía caótica que roza el surrealismo más puro.",tags:["Médico","Humor","Cooperativo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c00a0a"},
+    // CARRERAS
+    {id:41,nombre:"Forza Horizon 5",precio:59.99,categoria:"carreras",desarrollador:"Playground Games",año:2021,rating:9.5,descripcion:"Explora el México más espectacular al volante de más de 500 coches con licencia. La experiencia de mundo abierto para fans de los coches más completa y bella jamás creada.",tags:["Mundo Abierto","México","Arcade"],plataformas:["PC","Xbox"],imagen_color:"#e07000"},
+    {id:42,nombre:"Gran Turismo 7",precio:69.99,categoria:"carreras",desarrollador:"Polyphony Digital",año:2022,rating:8.8,descripcion:"La biblia del automovilismo virtual. Más de 400 coches meticulosamente modelados, física de simulación y el Café GT como homenaje a la historia del automóvil.",tags:["Simulación","Realismo","Coches"],plataformas:["PS5"],imagen_color:"#c0c0c0"},
+    {id:43,nombre:"F1 24",precio:59.99,categoria:"carreras",desarrollador:"EA Sports",año:2024,rating:7.9,descripcion:"Sé el piloto de Fórmula 1 que siempre quisiste ser. Temporada completa, modo carrera mejorado y la simulación más fiel del Gran Circo con todos los circuitos y equipos oficiales.",tags:["Fórmula 1","Simulación","Deportes"],plataformas:["PC","PS5","Xbox"],imagen_color:"#e00000"},
+    {id:44,nombre:"Need for Speed Unbound",precio:49.99,categoria:"carreras",desarrollador:"Criterion Games",año:2022,rating:8.2,descripcion:"Corre ilegalmente por las calles de Lakeshore con un estilo urbano único mezcla de realismo y arte callejero. Las apuestas son altas y la policía no tiene piedad.",tags:["Calle","Ilegal","Estilo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#f0e000"},
+    {id:45,nombre:"Dirt Rally 2.0",precio:34.99,categoria:"carreras",desarrollador:"Codemasters",año:2019,rating:9.1,descripcion:"El simulador de rally más exigente y recompensante que existe. Cada curva de tierra, nieve o grava es un duelo contra el cronómetro y contra tus propios límites.",tags:["Rally","Simulación","Off-road"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8a5a00"},
+    {id:46,nombre:"Wreckfest",precio:19.99,categoria:"carreras",desarrollador:"Bugbear Entertainment",año:2018,rating:8.9,descripcion:"Carreras de demolición con la física de choque más satisfactoria jamás programada. Destroza, aplasta y sobrevive en pistas de barro mientras tu coche se deshace en mil pedazos.",tags:["Destrucción","Físicas","Arcade"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c04000"},
+    {id:47,nombre:"The Crew Motorfest",precio:49.99,categoria:"carreras",desarrollador:"Ubisoft Ivory Tower",año:2023,rating:8.0,descripcion:"Explora Hawái en coche, moto, barco y avión con eventos temáticos inspirados en la cultura del motor. Un festival permanente de velocidad con centenares de actividades.",tags:["Mundo Abierto","Hawaii","Festival"],plataformas:["PC","PS5","Xbox"],imagen_color:"#0a8ac0"},
+    {id:48,nombre:"Assetto Corsa Competizione",precio:29.99,categoria:"carreras",desarrollador:"Kunos Simulazioni",año:2019,rating:9.0,descripcion:"El simulador oficial del GT World Challenge. Coches GT3 y GT4 con física de nivel profesional. Los pilotos reales de GT3 lo usan para entrenar. La diferencia se siente.",tags:["GT3","Simulación Pro","Circuitos"],plataformas:["PC","PS5","Xbox"],imagen_color:"#1a3a6a"},
+    {id:49,nombre:"Riders Republic",precio:39.99,categoria:"carreras",desarrollador:"Ubisoft Annecy",año:2021,rating:8.1,descripcion:"Compite en bici, esquís, ala delta y traje de vuelo en un parque natural masivo con multijugador de hasta 64 jugadores simultáneos. El festival de deportes extremos definitivo.",tags:["Deportes Extremos","Multijugador","Naturaleza"],plataformas:["PC","PS5","Xbox"],imagen_color:"#2a9a3a"},
+    {id:50,nombre:"MotoGP 24",precio:49.99,categoria:"carreras",desarrollador:"Milestone",año:2024,rating:8.0,descripcion:"La temporada completa de MotoGP con todos los pilotos, motos y circuitos. El modo carrera permite escalar desde Moto3 hasta la élite de los 1000cc en años de competición.",tags:["MotoGP","Simulación","Motos"],plataformas:["PC","PS5","Xbox"],imagen_color:"#e07a00"},
+    // ROL
+    {id:51,nombre:"Baldur's Gate 3",precio:59.99,categoria:"rol",desarrollador:"Larian Studios",año:2023,rating:9.8,descripcion:"Tu grupo de aventureros lleva gusanos mentales en el cerebro y debe salvar el mundo del Plano Material. El RPG más profundo, narrativo y lleno de consecuencias jamás creado.",tags:["D&D","Táctica","Cooperativo"],plataformas:["PC","PS5"],imagen_color:"#2a5a3a"},
+    {id:52,nombre:"Persona 5 Royal",precio:59.99,categoria:"rol",desarrollador:"Atlus",año:2019,rating:9.5,descripcion:"Ryuji Sakamoto y los Ladrones Fantasma roban los corazones corrompidos de adultos abusivos. Un JRPG con sistema de confidentes, estilo visual único y banda sonora que define una generación.",tags:["JRPG","Estilo","Social"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#c00020"},
+    {id:53,nombre:"Final Fantasy XVI",precio:59.99,categoria:"rol",desarrollador:"Square Enix",año:2023,rating:8.8,descripcion:"Clive Rosfield busca venganza en un mundo donde los Eikons son armas de destrucción masiva. Un Final Fantasy adulto, oscuro y épico con combates de acción absolutamente espectaculares.",tags:["JRPG","Acción","Fantasía"],plataformas:["PC","PS5"],imagen_color:"#0a4a8a"},
+    {id:54,nombre:"Pathfinder: Wrath of the Righteous",precio:34.99,categoria:"rol",desarrollador:"Owlcat Games",año:2021,rating:9.0,descripcion:"Un cruzado se convierte en comandante mitológico para sellar la Trampa de los Demonios. El cRPG más profundo de la última decade, con mitología, elecciones y consecuencias épicas.",tags:["cRPG","Táctica","D&D"],plataformas:["PC","PS5","Xbox"],imagen_color:"#6a2a0a"},
+    {id:55,nombre:"Divinity: Original Sin 2",precio:39.99,categoria:"rol",desarrollador:"Larian Studios",año:2017,rating:9.5,descripcion:"Cuatro Fuentes buscan la Divinidad en un mundo que los considera abominaciones. El RPG táctico cooperativo que cambió el género para siempre. Cada objeto es una herramienta de combate.",tags:["Táctica","Cooperativo","Fantasía"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#4a0a6a"},
+    {id:56,nombre:"Dragon's Dogma 2",precio:59.99,categoria:"rol",desarrollador:"Capcom",año:2024,rating:8.7,descripcion:"El Arisen regresa en un mundo vibrante donde las decisiones tienen consecuencias permanentes. Combates épicos contra bestias colosales con un sistema de Peones único.",tags:["Acción","Mundo Abierto","Fantasía"],plataformas:["PC","PS5","Xbox"],imagen_color:"#c07a00"},
+    {id:57,nombre:"Tyranny",precio:14.99,categoria:"rol",desarrollador:"Obsidian Entertainment",año:2016,rating:8.5,descripcion:"El mal ya ganó. Sirves al Overlord Kyros como Fatebinder, ejecutando su voluntad en un mundo conquistado. Un RPG donde cada elección define si eres ejecutor, traidor o nuevo dios.",tags:["cRPG","Narrativo","Moral"],plataformas:["PC"],imagen_color:"#7a1a0a"},
+    {id:58,nombre:"Vampire: TMB 2",precio:49.99,categoria:"rol",desarrollador:"The Chinese Room",año:2024,rating:8.2,descripcion:"Seattle, 2020. Eres un vampiro recién creado en plena guerra de clanes. Intrigas, poderes de la oscuridad y una ciudad que palpita como una bestia hambrienta.",tags:["Vampiro","Narrativo","Inmersivo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#5a0a1a"},
+    {id:59,nombre:"Pillars of Eternity 2",precio:24.99,categoria:"rol",desarrollador:"Obsidian Entertainment",año:2018,rating:8.9,descripcion:"El Vigilante navega un archipiélago tropical en busca de un dios desaparecido. Un cRPG de riqueza narrativa inabarcable con combate táctico y lore enciclopédico.",tags:["cRPG","Naval","Filosofía"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#2a5a8a"},
+    {id:60,nombre:"Solasta: Crown of the Magister",precio:24.99,categoria:"rol",desarrollador:"Tactical Adventures",año:2021,rating:8.3,descripcion:"Un grupo de héroes explora las ruinas de una civilización perdida en el mundo de Solasta. El cRPG que implementa D&D 5ª edición con más fidelidad que cualquier otro.",tags:["D&D","Táctica","Indie"],plataformas:["PC","PS5","Xbox"],imagen_color:"#3a4a7a"},
+    // RPG
+    {id:61,nombre:"Monster Hunter World: Iceborne",precio:39.99,categoria:"rpg",desarrollador:"Capcom",año:2019,rating:9.5,descripcion:"El Cazador se enfrenta a Velkhana y las bestias del nuevo mundo de Hoarfrost. La expansión más monumental de Monster Hunter con criaturas que requieren estrategia y preparación meticulosa.",tags:["Caza","Cooperativo","Acción"],plataformas:["PC","PS5","Xbox"],imagen_color:"#4a8a9a"},
+    {id:62,nombre:"Dark Souls III",precio:39.99,categoria:"rpg",desarrollador:"FromSoftware",año:2016,rating:9.3,descripcion:"El Hueco sin nombre recorre las cenizas del Vínculo de Fuego para enfrentarse a los Señores de las Cenizas. El punto culminante de la trilogía Souls. Duro, hermoso y profundamente triste.",tags:["Soulslike","Acción","Oscuro"],plataformas:["PC","PS5","Xbox"],imagen_color:"#3a2a5a"},
+    {id:63,nombre:"Cyberpunk 2077",precio:39.99,categoria:"rpg",desarrollador:"CD Projekt Red",año:2020,rating:8.9,descripcion:"V acepta un chip que convierte su mente en el hogar de Johnny Silverhand. Night City es la ciudad más densa y viva del videojuego. Vive rápido, muere joven.",tags:["Cyberpunk","Mundo Abierto","Narrativo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#f7e305"},
+    {id:64,nombre:"Diablo IV",precio:69.99,categoria:"rpg",desarrollador:"Blizzard Entertainment",año:2023,rating:8.5,descripcion:"Lilith regresa al mundo de Santuario. Cinco clases con cientos de habilidades, un mundo oscuro y gothic y temporadas con contenido nuevo permanente. El ARPG de referencia.",tags:["ARPG","Oscuro","Loot"],plataformas:["PC","PS5","Xbox"],imagen_color:"#8a0a0a"},
+    {id:65,nombre:"The Elder Scrolls V: Skyrim Anniversary",precio:49.99,categoria:"rpg",desarrollador:"Bethesda",año:2021,rating:9.0,descripcion:"El Dovahkiin despierta con el poder de los dragones en las provincias heladas de Skyrim. Una década después, sigue siendo el RPG de mundo abierto que define el género.",tags:["Mundo Abierto","Dragones","Magia"],plataformas:["PC","PS5","Xbox","Switch"],imagen_color:"#6a8a9a"},
+    {id:66,nombre:"Path of Exile 2",precio:0.00,categoria:"rpg",desarrollador:"Grinding Gear Games",año:2024,rating:9.2,descripcion:"La oscuridad regresó a Wraeclast en una secuela que redefine el ARPG. Seis nuevas clases, un sistema de habilidades revolucionario y la profundidad de build más brutal de la industria. Free to Play.",tags:["ARPG","F2P","Hardcore"],plataformas:["PC","PS5","Xbox"],imagen_color:"#7a4a00"},
+    {id:67,nombre:"Nioh 2",precio:29.99,categoria:"rpg",desarrollador:"Team Ninja",año:2020,rating:9.0,descripcion:"Un medio-Yokai samurai caza espíritus en el Japón del Sengoku. El soulslike más profundo en cuanto a sistemas de combate. Aprende a dominar el Ki Pulse o sufre por siempre.",tags:["Soulslike","Samurai","Yokai"],plataformas:["PC","PS5"],imagen_color:"#8a4a2a"},
+    {id:68,nombre:"Remnant II",precio:39.99,categoria:"rpg",desarrollador:"Gunfire Games",año:2023,rating:8.7,descripcion:"Un superviviente viaja a mundos generados proceduralmente para luchar contra la Raíz. El soulslike de disparos más sorprendente del año con jefes diseñados para desafiar la mente.",tags:["Soulslike","Disparos","Cooperativo"],plataformas:["PC","PS5","Xbox"],imagen_color:"#2a5a4a"},
+    {id:69,nombre:"Greedfall 2",precio:34.99,categoria:"rpg",desarrollador:"Spiders",año:2024,rating:7.8,descripcion:"Una nueva expedicionaria llega a Teer Fradee buscando la cura de la Malichor. Un RPG con diplomacia, romance y un sistema de facciones donde las palabras evitan tantas batallas como la espada.",tags:["Diplomacia","Facciones","Acción"],plataformas:["PC","PS5","Xbox"],imagen_color:"#5a7a3a"},
+    {id:70,nombre:"Outward",precio:24.99,categoria:"rpg",desarrollador:"Nine Dots Studio",año:2019,rating:8.0,descripcion:"No eres el elegido. Eres un viajero normal que debe sobrevivir en un mundo hostil con hambre, sueño, enfermedades y deudas. El RPG de supervivencia más brutal y auténtico del mercado.",tags:["Supervivencia","Cooperativo","Indie"],plataformas:["PC","PS5","Xbox"],imagen_color:"#7a6a20"},
+  ]
+};
+
+/* ─── PYTHON-EQUIVALENT LOGIC (Cart, filter, sort, totals) ─── */
+
+// Cart state — mirrors Python Cart dataclass
+const cart = {
+  items: [], // { game_id, nombre, precio, cantidad, imagen_color }
+  
+  agregar(game) {
+    const existing = this.items.find(i => i.game_id === game.id);
+    if (existing) {
+      existing.cantidad++;
+    } else {
+      this.items.push({ game_id: game.id, nombre: game.nombre, precio: game.precio, cantidad: 1, imagen_color: game.imagen_color, categoria: game.categoria });
+    }
+  },
+  eliminar(game_id) {
+    this.items = this.items.filter(i => i.game_id !== game_id);
+  },
+  decrementar(game_id) {
+    const item = this.items.find(i => i.game_id === game_id);
+    if (!item) return;
+    if (item.cantidad > 1) item.cantidad--;
+    else this.eliminar(game_id);
+  },
+  get total() {
+    return this.items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  },
+  get cantidad_total() {
+    return this.items.reduce((s, i) => s + i.cantidad, 0);
+  },
+  vaciar() { this.items = []; }
+};
+
+// Python: get_games_by_category
+function getGamesByCategory(cat) {
+  if (cat === '__all__') return CATALOG_DATA.games;
+  return CATALOG_DATA.games.filter(g => g.categoria === cat);
+}
+
+// Python: search_games
+function searchGames(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return CATALOG_DATA.games;
+  return CATALOG_DATA.games.filter(g =>
+    g.nombre.toLowerCase().includes(q) ||
+    g.descripcion.toLowerCase().includes(q) ||
+    g.tags.some(t => t.toLowerCase().includes(q)) ||
+    g.desarrollador.toLowerCase().includes(q)
+  );
+}
+
+// Python: sorting equivalents
+function sortGames(games, method) {
+  const g = [...games];
+  switch(method) {
+    case 'price-asc':  return g.sort((a,b) => a.precio - b.precio);
+    case 'price-desc': return g.sort((a,b) => b.precio - a.precio);
+    case 'rating':     return g.sort((a,b) => b.rating - a.rating);
+    case 'year':       return g.sort((a,b) => b.año - a.año);
+    case 'name':       return g.sort((a,b) => a.nombre.localeCompare(b.nombre));
+    default:           return g;
+  }
+}
+
+// Python: calculate_total
+function calculateTotal() { return cart.total; }
+
+/* ─── STATE ─── */
+let currentCat = 'terror';
+let searchQuery = '';
+let isSearching = false;
+
+/* ─── DOM REFS ─── */
+const catBar = document.getElementById('catBar');
+const productsGrid = document.getElementById('productsGrid');
+const categoryTitle = document.getElementById('categoryTitle');
+const countLabel = document.getElementById('countLabel');
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const cartSubtotal = document.getElementById('cartSubtotal');
+const cartOverlay = document.getElementById('cartOverlay');
+const searchBanner = document.getElementById('searchBanner');
+const sortSelect = document.getElementById('sortSelect');
+
+/* ─── INIT CATEGORY BAR ─── */
+function initCatBar() {
+  const allBtn = createCatBtn('__all__', '🎮', 'Todos', '#ff4060');
+  catBar.appendChild(allBtn);
+  
+  Object.entries(CATALOG_DATA.categories).forEach(([key, cat]) => {
+    catBar.appendChild(createCatBtn(key, cat.icon, cat.label, cat.color));
+  });
+}
+
+function createCatBtn(key, icon, label, color) {
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn';
+  btn.dataset.cat = key;
+  btn.style.setProperty('--cat-color', color);
+  btn.innerHTML = `${icon} ${label}`;
+  btn.addEventListener('click', () => selectCategory(key, icon, label, color));
+  return btn;
+}
+
+function selectCategory(key, icon, label, color) {
+  currentCat = key;
+  isSearching = false;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  searchBanner.classList.remove('visible');
+  
+  // Update active cat btn
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`[data-cat="${key}"]`);
+  if (btn) btn.classList.add('active');
+  
+  // Update title
+  document.querySelector('.cat-icon').textContent = key === '__all__' ? '🎮' : icon;
+  document.querySelector('.cat-label').textContent = label;
+  document.documentElement.style.setProperty('--cat-color', color);
+  
+  renderProducts();
+}
+
+/* ─── RENDER PRODUCTS ─── */
+function renderProducts() {
+  let games = isSearching ? searchGames(searchQuery) : getGamesByCategory(currentCat);
+  games = sortGames(games, sortSelect.value);
+  
+  countLabel.textContent = `(${games.length})`;
+  productsGrid.innerHTML = '';
+  
+  if (games.length === 0) {
+    productsGrid.innerHTML = `<div class="empty-state"><div class="big">🔍</div><p>Sin resultados para "${searchQuery}"</p></div>`;
+    return;
+  }
+  
+  games.forEach((game, i) => {
+    const card = createGameCard(game, i);
+    productsGrid.appendChild(card);
+  });
+}
+
+function createGameCard(game, idx) {
+  const cat = CATALOG_DATA.categories[game.categoria] || {};
+  const card = document.createElement('div');
+  card.className = 'game-card';
+  card.style.setProperty('--card-accent', game.imagen_color);
+  card.style.animationDelay = `${Math.min(idx, 9) * 0.05}s`;
+  
+  const priceHTML = game.precio === 0
+    ? `<div class="card-price free">GRATIS</div>`
+    : `<div class="card-price"><sup>$</sup>${game.precio.toFixed(2)}</div>`;
+  
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-header-bg"></div>
+      <div class="card-header-pattern"></div>
+      <div class="card-rating">${game.rating}</div>
+      <div class="card-year">${game.año}</div>
+      <div class="card-header-title">${game.nombre}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-dev">${cat.icon || ''} ${game.desarrollador}</div>
+      <div class="card-desc">${game.descripcion}</div>
+      <div class="card-tags">${game.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-platforms">${game.plataformas.map(p => `<span class="platform">${p}</span>`).join('')}</div>
+    </div>
+    <div class="card-footer">
+      ${priceHTML}
+      <button class="btn-add" data-id="${game.id}">
+        <span class="add-icon">+</span> AÑADIR
+      </button>
+    </div>
+  `;
+  
+  card.querySelector('.btn-add').addEventListener('click', e => {
+    e.stopPropagation();
+    cart.agregar(game);
+    updateCartUI();
+    showNotif(`${cat.icon || '🎮'} ${game.nombre}`, 'success');
+    animateCartBtn();
+  });
+  
+  return card;
+}
+
+/* ─── CART UI ─── */
+function updateCartUI() {
+  const total = calculateTotal();
+  const count = cart.cantidad_total;
+  
+  // Counter
+  cartCount.textContent = count;
+  
+  // Cart panel
+  if (cart.items.length === 0) {
+    cartItems.innerHTML = `<div class="cart-empty"><div class="big">🎮</div><p>Tu carrito está vacío.<br>Agrega un juego para comenzar.</p></div>`;
+  } else {
+    cartItems.innerHTML = '';
+    cart.items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.innerHTML = `
+        <div class="cart-item-color" style="background:${item.imagen_color}20;border:1px solid ${item.imagen_color}40">
+          ${CATALOG_DATA.categories[item.categoria]?.icon || '🎮'}
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.nombre}</div>
+          <div class="cart-item-price">$${item.precio.toFixed(2)} c/u</div>
+        </div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" data-action="dec" data-id="${item.game_id}">−</button>
+          <span class="qty-num">${item.cantidad}</span>
+          <button class="qty-btn" data-action="inc" data-id="${item.game_id}">+</button>
+        </div>
+        <div class="cart-item-subtotal">$${(item.precio * item.cantidad).toFixed(2)}</div>
+        <button class="btn-remove" data-id="${item.game_id}" title="Eliminar">🗑</button>
+      `;
+      cartItems.appendChild(el);
+    });
+    
+    cartItems.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        if (btn.dataset.action === 'inc') {
+          const game = CATALOG_DATA.games.find(g => g.id === id);
+          if (game) cart.agregar(game);
+        } else {
+          cart.decrementar(id);
+        }
+        updateCartUI();
+      });
+    });
+    
+    cartItems.querySelectorAll('.btn-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cart.eliminar(parseInt(btn.dataset.id));
+        updateCartUI();
+        showNotif('Juego eliminado del carrito', 'error');
+      });
+    });
+  }
+  
+  // Summary
+  const fmt = v => `$${v.toFixed(2)}`;
+  cartSubtotal.textContent = fmt(total);
+  cartTotal.textContent = fmt(total);
+  document.getElementById('checkoutBtn').disabled = cart.items.length === 0;
+}
+
+function animateCartBtn() {
+  cartCount.classList.remove('bump');
+  void cartCount.offsetWidth;
+  cartCount.classList.add('bump');
+}
+
+/* ─── NOTIFICATIONS ─── */
+function showNotif(msg, type = 'success') {
+  const container = document.getElementById('notifContainer');
+  const el = document.createElement('div');
+  el.className = `notif ${type}`;
+  el.innerHTML = `<span class="notif-icon">${type === 'success' ? '✓' : '✕'}</span> ${msg} <span class="notif-dot"></span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 350);
+  }, 2200);
+}
+
+/* ─── SEARCH ─── */
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    if (searchQuery.length > 0) {
+      isSearching = true;
+      searchBanner.classList.add('visible');
+      document.getElementById('searchQueryLabel').textContent = `"${searchQuery}"`;
+      document.querySelector('.cat-icon').textContent = '🔍';
+      document.querySelector('.cat-label').textContent = 'Resultados';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    } else {
+      isSearching = false;
+      searchBanner.classList.remove('visible');
+      selectCategory(currentCat,
+        CATALOG_DATA.categories[currentCat]?.icon || '🎮',
+        CATALOG_DATA.categories[currentCat]?.label || 'Todos',
+        CATALOG_DATA.categories[currentCat]?.color || '#ff4060'
+      );
+    }
+    renderProducts();
+  }, 280);
+});
+
+document.getElementById('clearSearch').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  isSearching = false; searchQuery = '';
+  searchBanner.classList.remove('visible');
+  selectCategory(currentCat,
+    CATALOG_DATA.categories[currentCat]?.icon || '🎮',
+    CATALOG_DATA.categories[currentCat]?.label || 'Terror',
+    CATALOG_DATA.categories[currentCat]?.color || '#8b0000'
+  );
+});
+
+sortSelect.addEventListener('change', renderProducts);
+
+/* ─── CART OPEN/CLOSE ─── */
+document.getElementById('cartBtn').addEventListener('click', () => {
+  cartOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  updateCartUI();
+});
+function closeCart() {
+  cartOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('cartClose').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', e => { if (e.target === cartOverlay) closeCart(); });
+
+/* ─── CHECKOUT ─── */
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  const total = calculateTotal();
+  const count = cart.cantidad_total;
+  closeCart();
+  cart.vaciar();
+  updateCartUI();
+  
+  const overlay = document.getElementById('successOverlay');
+  document.getElementById('successTotal').textContent = `${count} juego${count !== 1 ? 's' : ''} · Total: $${total.toFixed(2)}`;
+  overlay.classList.add('open');
+  
+  setTimeout(() => overlay.classList.remove('open'), 5000);
+});
+document.getElementById('successClose').addEventListener('click', () => {
+  document.getElementById('successOverlay').classList.remove('open');
+});
+
+/* ─── NAVBAR SCROLL ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40);
+});
+
+/* ─── WISHLIST (stub) ─── */
+document.getElementById('wishlistBtn').addEventListener('click', () => {
+  showNotif('Lista de deseos próximamente 🌟', 'success');
+});
+
+/* ─── INIT ─── */
+initCatBar();
+selectCategory('terror', '💀', 'Terror', '#8b0000');
+updateCartUI();
+</script>
+</body>
+</html>
